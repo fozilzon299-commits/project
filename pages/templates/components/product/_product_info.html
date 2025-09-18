@@ -1,0 +1,128 @@
+<div class="col-lg-6 mt-5">
+    <div class="product-info">
+        <div class="element-header">
+            <h2 itemprop="name" class="display-6">{{ product.title }}</h2>
+            <div class="rating-container d-flex gap-0 align-items-center">
+                <span class="rating secondary-font">
+                  <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
+                  <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
+                  <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
+                  <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
+                  <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
+                  5.0</span>
+            </div>
+        </div>
+
+        <div class="product-price pt-3 pb-3">
+            {% if product.discount > 0 %}
+            <strong class="text-primary display-6 fw-bold">${{ product.get_discount_price }}</strong>
+            <del class="ms-2">${{ product.price }}</del>
+            {% else %}
+            <strong class="text-primary display-6 fw-bold">${{ product.price }}</strong>
+            {% endif %}
+        </div>
+
+        <p>{{ product.short_description }}</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="cart-wrap">
+
+                <!-- Цвет -->
+                <div class="color-options product-select pt-2">
+                    <h6 class="item-title fw-bold">Color:</h6>
+                    <ul class="select-list list-unstyled d-flex">
+                        {% for color in form.color.field.queryset %}
+                        <li class="select-item color-item pe-3">
+                            <label class="btn btn-light">
+                                <input type="radio" name="color" value="{{ color.id }}" class="d-none">
+                                <span class="color-label">{{ color.color.title }}</span>
+                            </label>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Размер -->
+                <div class="swatch product-select pt-3">
+                    <h6 class="item-title fw-bold">Size:</h6>
+                    <ul class="select-list list-unstyled d-flex">
+                        {% for size in form.size.field.queryset %}
+                        <li class="select-item size-item pe-3">
+                            <label class="btn btn-light">
+                                <input type="radio" name="size" value="{{ size.id }}" class="d-none">
+                                <span class="size-label">{{ size.size.title }}</span>
+                            </label>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Количество -->
+                <div class="product-quantity pt-2">
+                    <div class="stock-number text-dark"><em>{{ product.in_stock }} in stock</em></div>
+                    <div class="stock-button-wrap">
+                        <div class="input-group product-qty align-items-center w-25">
+                            <span class="input-group-btn">
+                                <button type="button" class="quantity-left-minus btn btn-light btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                </button>
+                            </span>
+                            <input type="text" id="quantity" name="quantity" class="form-control input-number text-center p-2 mx-1" value="1" min="1" max="{{ product.in_stock }}" data-stock="{{ product.in_stock }}">
+                            <span class="input-group-btn">
+                                <button type="button" class="quantity-right-plus btn btn-light btn-number" data-type="plus">
+                                    <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                </button>
+                            </span>
+                        </div>
+
+                        <div class="d-flex flex-wrap pt-4">
+                            <button type="submit" class="btn-cart me-3 px-4 pt-3 pb-3">Приобрести</button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Meta -->
+        <div class="meta-product pt-4">
+            <div class="meta-item d-flex align-items-baseline">
+                <h6 class="item-title fw-bold no-margin pe-2">SKU:</h6>
+                <ul class="select-list list-unstyled d-flex">
+                    <li class="select-item">{{ product.sku }}</li>
+                </ul>
+            </div>
+            <div class="meta-item d-flex align-items-baseline">
+                <h6 class="item-title fw-bold no-margin pe-2">Category:</h6>
+                <ul class="select-list list-unstyled d-flex">
+                    <li class="select-item"><a href="#">{{ product.category }}</a></li>
+                </ul>
+            </div>
+            <div class="meta-item d-flex align-items-baseline">
+                <h6 class="item-title fw-bold no-margin pe-2">Tags:</h6>
+                <ul class="select-list list-unstyled d-flex">
+                    {% for tag in product.tags.all %}
+                    <li class="select-item"><a href="#">{{ tag.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Подсветка выбранного цвета и размера */
+input[type="radio"]:checked + span {
+    background-color: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+    border-radius: 5px;
+    padding: 5px 10px;
+}
+.color-label, .size-label {
+    cursor: pointer;
+    display: inline-block;
+    padding: 5px 10px;
+}
+</style>

@@ -1,0 +1,173 @@
+<section id="banner">
+  <div class="container">
+    <div class="swiper main-swiper">
+      <div class="swiper-wrapper">
+
+        <!-- Слайд 1: Приветствие -->
+        <div class="swiper-slide">
+          <div class="row banner-content align-items-center">
+            <div class="col-md-5">
+              <img src="https://cdn-icons-png.flaticon.com/512/633/633600.png" alt="Добро пожаловать" class="img-fluid animated-slide">
+            </div>
+            <div class="col-md-7 content-wrapper">
+              <div class="subtitle">Добро пожаловать!</div>
+              <h2 class="banner-title">Лучший магазин <span>смартфонов</span></h2>
+              <p>У нас только лучшие телефоны по доступным ценам!</p>
+              <a href="#products" class="btn btn-primary btn-lg">Смотреть каталог</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Слайд 2: Samsung -->
+        <div class="swiper-slide">
+          <div class="row banner-content align-items-center">
+            <div class="col-md-5">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Samsung_Logo.svg/2560px-Samsung_Logo.svg.png" alt="Samsung S24 Ultra" class="img-fluid animated-slide">
+            </div>
+            <div class="col-md-7 content-wrapper">
+              <div class="subtitle">Скидки до 50%</div>
+              <h2 class="banner-title">Смартфон <span>Samsung S24 Ultra</span></h2>
+              <a href="http://127.0.0.1:8000/product/6/" class="btn btn-outline-light btn-lg">Посмотреть</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Слайд 3: iPhone -->
+        <div class="swiper-slide">
+          <div class="row banner-content align-items-center">
+            <div class="col-md-5">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="iPhone 15 Pro Max" class="img-fluid animated-slide">
+            </div>
+            <div class="col-md-7 content-wrapper">
+              <div class="subtitle">Скидки до 50%</div>
+              <h2 class="banner-title">Смартфон <span>iPhone 15 Pro Max</span></h2>
+              <a href="http://127.0.0.1:8000/product/5/" class="btn btn-outline-light btn-lg">Посмотреть</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Слайд 4: Telegram Bot -->
+        <div class="swiper-slide">
+          <div class="row banner-content align-items-center">
+            <div class="col-md-5">
+              <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram Bot" class="img-fluid animated-slide">
+            </div>
+            <div class="col-md-7 content-wrapper">
+              <div class="subtitle">Подписывайтесь!</div>
+              <h2 class="banner-title">Наш <span>Telegram бот</span></h2>
+              <p>Следите за новинками и скидками прямо в Telegram.</p>
+              <a href="https://t.me/MobiPhone12Bot" target="_blank" class="btn btn-outline-light btn-lg">Перейти</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Общие стили */
+#banner {
+  position: relative;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #fff;
+  padding: 80px 0;
+  overflow: hidden;
+}
+
+.banner-content {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  position: relative;
+}
+
+.content-wrapper {
+  z-index: 2;
+}
+
+.subtitle {
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #ffd700;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.banner-title {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.banner-title span {
+  color: #ffdd59;
+}
+
+.banner-content p {
+  font-size: 1.1rem;
+  margin: 20px 0;
+}
+
+.btn {
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #ff6b6b;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #ff4757;
+  transform: translateY(-3px);
+}
+
+.btn-outline-light {
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+.btn-outline-light:hover {
+  background-color: #fff;
+  color: #000;
+  transform: translateY(-3px);
+}
+
+/* Анимация картинок */
+.animated-slide {
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+.swiper-slide-active .animated-slide {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Swiper пагинация */
+.swiper-pagination-bullet {
+  background: rgba(255,255,255,0.7);
+}
+
+.swiper-pagination-bullet-active {
+  background: #ffd700;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  const swiper = new Swiper('.main-swiper', {
+    loop: true,
+    autoplay: { delay: 5000, disableOnInteraction: false },
+    speed: 1000,
+    pagination: { el: '.swiper-pagination', clickable: true },
+  });
+</script>

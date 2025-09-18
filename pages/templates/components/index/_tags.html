@@ -1,0 +1,84 @@
+{% for tag in tags %}
+<section id="clothing" class="my-5 overflow-hidden">
+  <div class="container pb-5">
+
+    <!-- Заголовок секции -->
+    <div class="section-header mb-4">
+      <h2 class="display-3 fw-bold text-gradient">{{ tag.title }}</h2>
+    </div>
+
+    <!-- Карусель товаров -->
+    <div class="products-carousel swiper">
+      <div class="swiper-wrapper">
+        {% for product in tag.product_set.all|slice:'6' %}
+        <div class="swiper-slide">
+          <div class="product-card shadow-sm rounded-4 overflow-hidden position-relative">
+            {% include 'components/_product_card.html' %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Навигация -->
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+
+  </div>
+</section>
+{% endfor %}
+
+<style>
+/* Заголовок с градиентом */
+.text-gradient {
+  background: linear-gradient(90deg, #ff6b6b, #ff4757);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Карточки товаров */
+.product-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* Swiper кастомизация */
+.products-carousel .swiper-slide {
+  padding: 10px;
+}
+.swiper-button-next,
+.swiper-button-prev {
+  color: #ff4757;
+  top: 45%;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.swiper-pagination-bullet-active {
+  background: #ff4757;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  new Swiper('.products-carousel', {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    loop: true,
+    pagination: { el: '.swiper-pagination', clickable: true },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+    breakpoints: {
+      576: { slidesPerView: 2 },
+      768: { slidesPerView: 3 },
+      1200: { slidesPerView: 4 }
+    },
+  });
+});
+</script>

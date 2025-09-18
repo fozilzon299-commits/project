@@ -1,0 +1,198 @@
+{% load static %} {% load pages_tag %}
+<body class="bg-red">
+
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <defs>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="link" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                  d="M12 19a1 1 0 1 0-1-1a1 1 0 0 0 1 1Zm5 0a1 1 0 1 0-1-1a1 1 0 0 0 1 1Zm0-4a1 1 0 1 0-1-1a1 1 0 0 0 1 1Zm-5 0a1 1 0 1 0-1-1a1 1 0 0 0 1 1Zm7-12h-1V2a1 1 0 0 0-2 0v1H8V2a1 1 0 0 0-2 0v1H5a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3Zm1 17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9h16Zm0-11H4V6a1 1 0 0 1 1-1h1v1a1 1 0 0 0 2 0V5h8v1a1 1 0 0 0 2 0V5h1a1 1 0 0 1 1 1ZM7 15a1 1 0 1 0-1-1a1 1 0 0 0 1 1Zm0 4a1 1 0 1 0-1-1a1 1 0 0 0 1 1Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="arrow-right" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                  d="M17.92 11.62a1 1 0 0 0-.21-.33l-5-5a1 1 0 0 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0l5-5a1 1 0 0 0 .21-.33a1 1 0 0 0 0-.76Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="category" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                  d="M19 5.5h-6.28l-.32-1a3 3 0 0 0-2.84-2H5a3 3 0 0 0-3 3v13a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-10a3 3 0 0 0-3-3Zm1 13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1h4.56a1 1 0 0 1 .95.68l.54 1.64a1 1 0 0 0 .95.68h7a1 1 0 0 1 1 1Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="calendar" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                  d="M19 4h-2V3a1 1 0 0 0-2 0v1H9V3a1 1 0 0 0-2 0v1H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm1 15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7h16Zm0-9H4V7a1 1 0 0 1 1-1h2v1a1 1 0 0 0 2 0V6h6v1a1 1 0 0 0 2 0V6h2a1 1 0 0 1 1 1Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="heart" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                  d="M20.16 4.61A6.27 6.27 0 0 0 12 4a6.27 6.27 0 0 0-8.16 9.48l7.45 7.45a1 1 0 0 0 1.42 0l7.45-7.45a6.27 6.27 0 0 0 0-8.87Zm-1.41 7.46L12 18.81l-6.75-6.74a4.28 4.28 0 0 1 3-7.3a4.25 4.25 0 0 1 3 1.25a1 1 0 0 0 1.42 0a4.27 4.27 0 0 1 6 6.05Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="plus" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                  d="M19 11h-6V5a1 1 0 0 0-2 0v6H5a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 0 0 0-2Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="minus" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M19 11H5a1 1 0 0 0 0 2h14a1 1 0 0 0 0-2Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="cart" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                  d="M8.5 19a1.5 1.5 0 1 0 1.5 1.5A1.5 1.5 0 0 0 8.5 19ZM19 16H7a1 1 0 0 1 0-2h8.491a3.013 3.013 0 0 0 2.885-2.176l1.585-5.55A1 1 0 0 0 19 5H6.74a3.007 3.007 0 0 0-2.82-2H3a1 1 0 0 0 0 2h.921a1.005 1.005 0 0 1 .962.725l.155.545v.005l1.641 5.742A3 3 0 0 0 7 18h12a1 1 0 0 0 0-2Zm-1.326-9l-1.22 4.274a1.005 1.005 0 0 1-.963.726H8.754l-.255-.892L7.326 7ZM16.5 19a1.5 1.5 0 1 0 1.5 1.5a1.5 1.5 0 0 0-1.5-1.5Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="check" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                  d="M18.71 7.21a1 1 0 0 0-1.42 0l-7.45 7.46l-3.13-3.14A1 1 0 1 0 5.29 13l3.84 3.84a1 1 0 0 0 1.42 0l8.16-8.16a1 1 0 0 0 0-1.47Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="trash" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                  d="M10 18a1 1 0 0 0 1-1v-6a1 1 0 0 0-2 0v6a1 1 0 0 0 1 1ZM20 6h-4V5a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3v1H4a1 1 0 0 0 0 2h1v11a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8h1a1 1 0 0 0 0-2ZM10 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1h-4Zm7 14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8h10Zm-3-1a1 1 0 0 0 1-1v-6a1 1 0 0 0-2 0v6a1 1 0 0 0 1 1Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="star-outline" viewBox="0 0 15 15">
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                  d="M7.5 9.804L5.337 11l.413-2.533L4 6.674l2.418-.37L7.5 4l1.082 2.304l2.418.37l-1.75 1.793L9.663 11L7.5 9.804Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="star-solid" viewBox="0 0 15 15">
+            <path fill="currentColor"
+                  d="M7.953 3.788a.5.5 0 0 0-.906 0L6.08 5.85l-2.154.33a.5.5 0 0 0-.283.843l1.574 1.613l-.373 2.284a.5.5 0 0 0 .736.518l1.92-1.063l1.921 1.063a.5.5 0 0 0 .736-.519l-.373-2.283l1.574-1.613a.5.5 0 0 0-.283-.844L8.921 5.85l-.968-2.062Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="search" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                  d="M21.71 20.29L18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7a7 7 0 0 1-7 7Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="user" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                  d="M15.71 12.71a6 6 0 1 0-7.42 0a10 10 0 0 0-6.22 8.18a1 1 0 0 0 2 .22a8 8 0 0 1 15.9 0a1 1 0 0 0 1 .89h.11a1 1 0 0 0 .88-1.1a10 10 0 0 0-6.25-8.19ZM12 12a4 4 0 1 1 4-4a4 4 0 0 1-4 4Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="close" viewBox="0 0 15 15">
+            <path fill="currentColor"
+                  d="M7.953 3.788a.5.5 0 0 0-.906 0L6.08 5.85l-2.154.33a.5.5 0 0 0-.283.843l1.574 1.613l-.373 2.284a.5.5 0 0 0 .736.518l1.92-1.063l1.921 1.063a.5.5 0 0 0 .736-.519l-.373-2.283l1.574-1.613a.5.5 0 0 0-.283-.844L8.921 5.85l-.968-2.062Z"/>
+        </symbol>
+    </defs>
+</svg>
+<div class="preloader-wrapper">
+    <div class="preloader"></div>
+</div> {% if request.user.is_authenticated %}
+<div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasCart" aria-labelledby="My Cart">
+    <div class="offcanvas-header justify-content-center">
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="order-md-last"> {% get_cart_products %} <h4
+                class="d-flex justify-content-between align-items-center mb-3"><span
+                class="text-primary">Your cart</span> <span class="badge bg-primary rounded-circle pt-2"> {% if products|length == 0 %} 0 {% elif products|length <= 9 %} 0{{ products|length }} {% else %} {{ products|length }} {% endif %} </span>
+        </h4>
+            <ul class="list-group mb-3"> {% for item in products %}
+                <li class="list-group-item d-flex justify-content-between lh-sm">
+                    <div><h6 class="my-0">{{ item.product.title }}</h6> <small class="text-body-secondary">Quantity
+                        products {{ item.quantity }}</small></div>
+                    <span class="text-body-secondary">${{ item.product.prise }}</span></li>
+                {% endfor %}
+            </ul>
+
+            <button class="w-100 btn btn-primary btn-lg mb-3" type="submit">Continue to checkout</button>
+            <a href="{% url 'cart_path' %}" class="w-100 btn btn-primary btn-lg" type="submit">Continue to checkout</a>
+        </div>
+    </div>
+</div> {% endif %}
+<div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasSearch" aria-labelledby="Search">
+    <div class="offcanvas-header justify-content-center">
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="order-md-last"><h4 class="text-primary text-uppercase mb-3"> Search </h4>
+            <div class="search-bar border rounded-2 border-dark-subtle">
+                <form id="search-form" class="text-center d-flex align-items-center" action="" method=""><input
+                        type="text" class="form-control border-0 bg-transparent" placeholder="Search Here"/>
+                    <iconify-icon icon="tabler:search" class="fs-4 me-3"></iconify-icon>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<header>
+    <div class="container py-2">
+        <div class="row py-4 pb-0 pb-sm-4 align-items-center ">
+            <div class="col-sm-4 col-lg-3 text-center text-sm-start">
+                <div class="main-logo"><a href="{% url 'index_path' %}"><img src="data:image/webp;base64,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"
+                        width="60" alt="f/mobi "></a>F/mobi(Магазин телефонов)</div>
+            </div>
+            <div class="col-sm-6 offset-sm-2 offset-md-0 col-lg-5 d-none d-lg-block">
+                <div class="search-bar border rounded-2 px-3 border-dark-subtle">
+                    <form id="search-form" class="text-center d-flex align-items-center" action="" method=""><input
+                            type="text" class="form-control border-0 bg-transparent"
+                            placeholder="Search for more than 10,000 products"/>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                  d="M21.71 20.29L18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7a7 7 0 0 1-7 7Z"/>
+                        </svg>
+                    </form>
+                </div>
+            </div>
+            <div class="col-sm-8 col-lg-4 d-flex justify-content-end gap-5 align-items-center mt-4 mt-sm-0 justify-content-center justify-content-sm-end">
+                <div class="support-box text-end d-none d-xl-block"><span
+                        class="fs-6 secondary-font text-muted">Phone</span> <h5 class="mb-0">+99888700-55-63</h5></div>
+                <div class="support-box text-end d-none d-xl-block"><span
+                        class="fs-6 secondary-font text-muted">Email</span> <h5 class="mb-0">fozilzon450@gmail.com</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <hr class="m-0">
+    </div>
+    <div class="container">
+        <nav class="main-menu d-flex navbar navbar-expand-lg ">
+            <div class="d-flex d-lg-none align-items-end mt-3">
+                <ul class="d-flex justify-content-end list-unstyled m-0">
+                    <li><a href="{% url 'account_path' %}" class="mx-3">
+                        <iconify-icon icon="healthicons:person" class="fs-4"></iconify-icon>
+                    </a></li>
+                    <li><a href="wishlist.html" class="mx-3">
+                        <iconify-icon icon="mdi:heart" class="fs-4"></iconify-icon>
+                    </a></li>
+                    <li><a href="#" class="mx-3" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart"
+                           aria-controls="offcanvasCart">
+                        <iconify-icon icon="mdi:cart" class="fs-4 position-relative"></iconify-icon>
+                        <span class="position-absolute translate-middle badge rounded-circle bg-primary pt-2"> 03 </span>
+                    </a></li>
+                    <li><a href="#" class="mx-3" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSearch"
+                           aria-controls="offcanvasSearch">
+                        <iconify-icon icon="tabler:search" class="fs-4"></iconify-icon>
+                        </span> </a></li>
+                </ul>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                    aria-controls="offcanvasNavbar"><span class="navbar-toggler-icon"></span></button>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+                 aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header justify-content-center">
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body justify-content-between">
+
+                </select>
+                    <ul class="navbar-nav menu-list list-unstyled d-flex gap-md-3 mb-0">
+                        <li class="nav-item"><a href="{% url 'index_path' %}" class="nav-link active">Home</a></li>
+                        <li class="nav-item"><a href="{% url 'shop_path' %}" class="nav-link">Filter</a></li>
+                    </ul>
+                    <div class="d-none d-lg-flex align-items-end">
+                        <ul class="d-flex justify-content-end list-unstyled m-0">
+                            <li> {% if not request.user.is_authenticated %} <a href="{% url 'account_path' %}"
+                                                                               class="mx-3">
+                                <iconify-icon icon="healthicons:person" class="fs-4"></iconify-icon>
+                            </a> {% else %} <a href="{% url 'logout_path' %}" class="mx-3"> <i
+                                    class="bi bi-person-fill-up fs-4"></i> </a> {% endif %}
+                            </li>
+                            {% if request.user.is_authenticated %}
+                            <li><a href="{% url 'favorite_path' %}" class="mx-3">
+                                <iconify-icon icon="mdi:heart" class="fs-4"></iconify-icon>
+                            </a></li>
+                            <li class=""><a href="#" class="mx-3" data-bs-toggle="offcanvas"
+                                            data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">
+                                <iconify-icon icon="mdi:cart" class="fs-4 position-relative"></iconify-icon>
+                                <span class="position-absolute translate-middle badge rounded-circle bg-primary pt-2"> {% if products|length == 0 %} 0 {% elif products|length <= 9 %} 0{{ products|length }} {% else %} {{ products|length }} {% endif %} </span>
+                            </a></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
